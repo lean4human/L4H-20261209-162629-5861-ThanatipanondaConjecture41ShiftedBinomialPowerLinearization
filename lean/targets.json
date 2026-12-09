@@ -24,6 +24,30 @@
           "value": "对每个移位参数和基指标，一套固定的整数递推即可给出所有正整数幂的展开系数，把论文中已处理的两个移位推广到所有非负整数移位。"
         }
       },
+      "review": {
+        "boundary_cases": "The input includes zero shift, zero basis index and evaluation at zero. Power one supplies the initial row, the summation ranges retain index zero when k is zero, and the target only asks for positive powers.",
+        "correspondence": {
+          "conclusion": "For each d and k, one integer-valued T generates the initial row and all later coefficient rows. The target proves the power identity at every natural n for every positive r, along with both finite support bounds.",
+          "correspondence": "The initial delta is encoded by the case at power one, and the case at r plus two applies the source recurrence at current power r plus one. The ranges of size rk plus one include both endpoints from zero to rk.",
+          "definitions": "The manuscript abbreviates the source binomial by B_{d,j}(n). Lean uses the natural binomial coefficient cast to the integers and represents S_d(k,j,i) by T j i after fixing d and k.",
+          "hypotheses": "The parameters d, k and the indices n, i, j range over naturals including zero. Lean imposes 1 ≤ r on the power index and leaves the integer coefficients signed.",
+          "reviewer": "site-review-Tca8XORu7M3GAGvLgO2zElufltRQt-5OGlt9wKTK4gw",
+          "scope": "The source uses indexed sums. The target records finite support for the power expansion and the structure constants in the product interpretation from section 2, equation (4). Conjecture 4.2 separately asks about holonomicity and the order of recurrences.",
+          "source_statement": "Conjecture 4.1 on printed and PDF page 6 asks for integer coefficients in the shifted-binomial power identity for all natural arguments, with delta initial values and the same integer recursion for every positive power."
+        },
+        "dependencies": "Section 2, equation (4), provides the source interpretation of the structure constants. Lean uses Mathlib natural binomial coefficients and finite sums. The manuscript’s support refinement is witnessed by the cited fixed TrureTuring theorem.",
+        "domains": "Lean evaluates Nat.choose on n + d * j and j, casts its value to ℤ, and carries out all coefficient multiplication, addition and powers in ℤ. The parameters, exponents and summation indices use ℕ.",
+        "evidence": {
+          "audit_sha256": "6fde00353149562a0e90a113267d9760596901e9aa211f4de0bc6ae87a59ebb0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f4ded07380c874295b587e0db4b41b6874264df74b56da150028f6f4e4781bc4"
+        },
+        "nonvacuity": "Each natural d and k admits natural evaluation arguments and positive powers, with n = 0 and r = 1 already available. A single integer function must meet the identity constraints at all subsequent powers as well.",
+        "preparer": "site-publication-13f6c6086e8a045149a1c47b4c16b11d4b55010a",
+        "reviewer": "site-review-Tca8XORu7M3GAGvLgO2zElufltRQt-5OGlt9wKTK4gw",
+        "source_sha256": "be4490b9846959ac7e68669bebcb43390b51d6ac81c3456591979bd4fdafd72c",
+        "target_digest": "e4227a4b85e00e944f7e9e7b8f949dfd4804b6813f23588b1a217ddd79f26e3c"
+      },
       "source": {
         "authors": [
           "Thotsaporn “Aek” Thanatipanonda"
@@ -34,7 +58,7 @@
         "revision": "13f6c6086e8a045149a1c47b4c16b11d4b55010a",
         "sha256": "be4490b9846959ac7e68669bebcb43390b51d6ac81c3456591979bd4fdafd72c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e4227a4b85e00e944f7e9e7b8f949dfd4804b6813f23588b1a217ddd79f26e3c"
     }
   }
