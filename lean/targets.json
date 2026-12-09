@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162629-5861-ThanatipanondaConjecture41ShiftedBinomialPowerLinearization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every $d,k\\ge 0$ there is a single family of integers $S_d(k,j,i)$ that works for all positive integers $r$. The coefficients start at $a^{(1)}_{d,k,k}=1$ and $a^{(1)}_{d,k,j}=0$ for $j\\ne k$. For every $r\\ge 1$ and $j\\ge 0$ they satisfy\n\n$$\na^{(r+1)}_{d,k,j}=\\sum_{i=0}^{rk} S_d(k,j,i)\\,a^{(r)}_{d,k,i}\n$$\n\nWith these coefficients, for every $r\\ge 1$ and $n\\ge 0$ prove\n\n$$\nB_{d,k}(n)^r=\\sum_{j=0}^{rk}a^{(r)}_{d,k,j}\\,B_{d,j}(n)\n$$\n\nThe finite-support bounds in the formal target are $S_d(k,j,i)=0$ for $j>i+k$ and $a^{(r)}_{d,k,j}=0$ for $j>rk$.",
+          "title": "Thanatipanonda’s Conjecture 4.1 on shifted binomial power linearization",
+          "value": "A fixed integer recursion for each shift and basis index gives the coefficients of every positive power, extending the two shifts treated in the paper."
+        },
+        "zh": {
+          "statement": "证明对每组 $d,k\\ge 0$，都存在同一组整数 $S_d(k,j,i)$，适用于所有正整数 $r$。初值为 $a^{(1)}_{d,k,k}=1$，且 $j\\ne k$ 时 $a^{(1)}_{d,k,j}=0$。对每个 $r\\ge 1$ 和 $j\\ge 0$，递推式为\n\n$$\na^{(r+1)}_{d,k,j}=\\sum_{i=0}^{rk} S_d(k,j,i)\\,a^{(r)}_{d,k,i}\n$$\n\n用这组系数证明对每个 $r\\ge 1$ 和 $n\\ge 0$ 都有\n\n$$\nB_{d,k}(n)^r=\\sum_{j=0}^{rk}a^{(r)}_{d,k,j}\\,B_{d,j}(n)\n$$\n\n形式化目标明确给出有限支撑界。当 $j>i+k$ 时，$S_d(k,j,i)=0$。当 $j>rk$ 时，$a^{(r)}_{d,k,j}=0$。",
+          "title": "Thanatipanonda 猜想 4.1：移位二项式系数幂的线性化",
+          "value": "对每个移位参数和基指标，一套固定的整数递推即可给出所有正整数幂的展开系数，把论文中已处理的两个移位推广到所有非负整数移位。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thotsaporn “Aek” Thanatipanonda"
+        ],
+        "locator": "§4, Conjecture 4.1, printed p. 6 (PDF page 6).",
+        "path": "README.md",
+        "prior_credit": "Thanatipanonda presents the cases $d=0$ and $d=1$ in Results 2.2 and 2.3. Conjecture 4.1 formulates the extension to every nonnegative integer $d$.",
+        "revision": "13f6c6086e8a045149a1c47b4c16b11d4b55010a",
+        "sha256": "be4490b9846959ac7e68669bebcb43390b51d6ac81c3456591979bd4fdafd72c"
+      },
+      "state": "preparing",
+      "target_digest": "e4227a4b85e00e944f7e9e7b8f949dfd4804b6813f23588b1a217ddd79f26e3c"
+    }
+  }
 }
