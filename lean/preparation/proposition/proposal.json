@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take $d,k,n,i,j$ in $\\mathbb{N}=\\{0,1,2,\\ldots\\}$. For a fixed $d$ write $B_{d,j}(n)=\\binom{n+dj}{j}$. All coefficients and both identities are over $\\mathbb{Z}$.",
+      "id": "shifted-binomial-and-domains",
+      "lean_fragment": "def ThanatipanondaShiftedBinomial.B (d j n : ℕ) : ℤ := (n + d * j).choose j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $d,k\\ge 0$ there is a single family of integers $S_d(k,j,i)$ that works for all positive integers $r$.",
+      "id": "one-integer-recursion",
+      "lean_fragment": "∀ d k : ℕ, ∃ T : ℕ → ℕ → ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients start at $a^{(1)}_{d,k,k}=1$ and $a^{(1)}_{d,k,j}=0$ for $j\\ne k$.",
+      "id": "initial-row",
+      "lean_fragment": "| 1 => fun j => if j = k then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $r\\ge 1$ and $j\\ge 0$ they satisfy\n\n$$\na^{(r+1)}_{d,k,j}=\\sum_{i=0}^{rk} S_d(k,j,i)\\,a^{(r)}_{d,k,i}\n$$",
+      "id": "recurrence",
+      "lean_fragment": "  | r + 2 => fun j =>\n      ∑ i ∈ range ((r + 1) * k + 1), T j i * ThanatipanondaShiftedBinomial.a k T (r + 1) i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With these coefficients, for every $r\\ge 1$ and $n\\ge 0$ prove\n\n$$\nB_{d,k}(n)^r=\\sum_{j=0}^{rk}a^{(r)}_{d,k,j}\\,B_{d,j}(n)\n$$",
+      "id": "power-expansion",
+      "lean_fragment": "  ∀ r, 1 ≤ r → (∀ j, r * k < j → c r j = 0) ∧\n    ∀ n, ThanatipanondaShiftedBinomial.B d k n ^ r =\n      ∑ j ∈ range (r * k + 1), c r j * ThanatipanondaShiftedBinomial.B d j n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite-support bounds in the formal target are $S_d(k,j,i)=0$ for $j>i+k$",
+      "id": "structure-constant-support",
+      "lean_fragment": "(∀ i j, i + k < j → T j i = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a^{(r)}_{d,k,j}=0$ for $j>rk$.",
+      "id": "power-coefficient-support",
+      "lean_fragment": "(∀ j, r * k < j → c r j = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-13f6c6086e8a045149a1c47b4c16b11d4b55010a",
+  "reading": {
+    "en": {
+      "contribution": "The target states both the linearization and its fixed coefficient recursion, including the initial delta and the natural index domains. It makes the finite support of the power coefficients and the multiplication coefficients explicit.",
+      "credit": "Thotsaporn “Aek” Thanatipanonda posed Conjecture 4.1 in arXiv:1403.4962v1, section 4, page 6, and gave the two special shifts in section 2, page 4. The complete formal proof is credited to the fixed TrureTuring declaration ShiftedBinomialPowerLinearization.result.",
+      "motivation": "Results 2.2 and 2.3 give concrete power linearizations for shifts zero and one. Conjecture 4.1 asks whether an integer recurrence for the coefficients exists for every nonnegative shift.",
+      "statement": "Prove that for every $d,k\\ge 0$ there is a single family of integers $S_d(k,j,i)$ that works for all positive integers $r$. The coefficients start at $a^{(1)}_{d,k,k}=1$ and $a^{(1)}_{d,k,j}=0$ for $j\\ne k$. For every $r\\ge 1$ and $j\\ge 0$ they satisfy\n\n$$\na^{(r+1)}_{d,k,j}=\\sum_{i=0}^{rk} S_d(k,j,i)\\,a^{(r)}_{d,k,i}\n$$\n\nWith these coefficients, for every $r\\ge 1$ and $n\\ge 0$ prove\n\n$$\nB_{d,k}(n)^r=\\sum_{j=0}^{rk}a^{(r)}_{d,k,j}\\,B_{d,j}(n)\n$$\n\nThe finite-support bounds in the formal target are $S_d(k,j,i)=0$ for $j>i+k$ and $a^{(r)}_{d,k,j}=0$ for $j>rk$.",
+      "title": "Thanatipanonda’s Conjecture 4.1 on shifted binomial power linearization"
+    },
+    "zh": {
+      "contribution": "目标同时写出了幂展开恒等式和固定的系数递推，保留初始的克罗内克 δ 值与自然数指标，并明确规定乘积系数与幂展开系数的有限支撑界。",
+      "credit": "Thotsaporn “Aek” Thanatipanonda 在 arXiv:1403.4962v1 第 4 节第 6 页提出猜想 4.1，并在第 2 节第 4 页给出两个特例。完整形式化证明归于固定提交中的 TrureTuring 声明 ShiftedBinomialPowerLinearization.result。",
+      "motivation": "论文结果 2.2 和 2.3 给出了移位参数为零和一时的幂展开。猜想 4.1 询问任意非负整数移位下，展开系数是否都能由固定的整数递推给出。",
+      "statement": "证明对每组 $d,k\\ge 0$，都存在同一组整数 $S_d(k,j,i)$，适用于所有正整数 $r$。初值为 $a^{(1)}_{d,k,k}=1$，且 $j\\ne k$ 时 $a^{(1)}_{d,k,j}=0$。对每个 $r\\ge 1$ 和 $j\\ge 0$，递推式为\n\n$$\na^{(r+1)}_{d,k,j}=\\sum_{i=0}^{rk} S_d(k,j,i)\\,a^{(r)}_{d,k,i}\n$$\n\n用这组系数证明对每个 $r\\ge 1$ 和 $n\\ge 0$ 都有\n\n$$\nB_{d,k}(n)^r=\\sum_{j=0}^{rk}a^{(r)}_{d,k,j}\\,B_{d,j}(n)\n$$\n\n形式化目标明确给出有限支撑界。当 $j>i+k$ 时，$S_d(k,j,i)=0$。当 $j>rk$ 时，$a^{(r)}_{d,k,j}=0$。",
+      "title": "Thanatipanonda 猜想 4.1：移位二项式系数幂的线性化"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162629-5861-ThanatipanondaConjecture41ShiftedBinomialPowerLinearization",
+  "review_scope": {
+    "boundary_cases": "The input includes zero shift, zero basis index and evaluation at zero. Power one supplies the initial row, the summation ranges retain index zero when k is zero, and the target only asks for positive powers.",
+    "correspondence": {
+      "conclusion": "For each d and k, one integer-valued T generates the initial row and all later coefficient rows. The target proves the power identity at every natural n for every positive r, along with both finite support bounds.",
+      "correspondence": "The initial delta is encoded by the case at power one, and the case at r plus two applies the source recurrence at current power r plus one. The ranges of size rk plus one include both endpoints from zero to rk.",
+      "definitions": "The manuscript abbreviates the source binomial by B_{d,j}(n). Lean uses the natural binomial coefficient cast to the integers and represents S_d(k,j,i) by T j i after fixing d and k.",
+      "hypotheses": "The parameters d, k and the indices n, i, j range over naturals including zero. Lean imposes 1 ≤ r on the power index and leaves the integer coefficients signed.",
+      "reviewer": "site-review-Tca8XORu7M3GAGvLgO2zElufltRQt-5OGlt9wKTK4gw",
+      "scope": "The source uses indexed sums. The target records finite support for the power expansion and the structure constants in the product interpretation from section 2, equation (4). Conjecture 4.2 separately asks about holonomicity and the order of recurrences.",
+      "source_statement": "Conjecture 4.1 on printed and PDF page 6 asks for integer coefficients in the shifted-binomial power identity for all natural arguments, with delta initial values and the same integer recursion for every positive power."
+    },
+    "dependencies": "Section 2, equation (4), provides the source interpretation of the structure constants. Lean uses Mathlib natural binomial coefficients and finite sums. The manuscript’s support refinement is witnessed by the cited fixed TrureTuring theorem.",
+    "domains": "Lean evaluates Nat.choose on n + d * j and j, casts its value to ℤ, and carries out all coefficient multiplication, addition and powers in ℤ. The parameters, exponents and summation indices use ℕ.",
+    "nonvacuity": "Each natural d and k admits natural evaluation arguments and positive powers, with n = 0 and r = 1 already available. A single integer function must meet the identity constraints at all subsequent powers as well.",
+    "preparer": "site-publication-13f6c6086e8a045149a1c47b4c16b11d4b55010a",
+    "reviewer": "site-review-Tca8XORu7M3GAGvLgO2zElufltRQt-5OGlt9wKTK4gw",
+    "source_sha256": "be4490b9846959ac7e68669bebcb43390b51d6ac81c3456591979bd4fdafd72c",
+    "target_digest": "e4227a4b85e00e944f7e9e7b8f949dfd4804b6813f23588b1a217ddd79f26e3c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thotsaporn “Aek” Thanatipanonda"
+    ],
+    "locator": "§4, Conjecture 4.1, printed p. 6 (PDF page 6).",
+    "path": "README.md",
+    "prior_credit": "Thanatipanonda presents the cases $d=0$ and $d=1$ in Results 2.2 and 2.3. Conjecture 4.1 formulates the extension to every nonnegative integer $d$.",
+    "revision": "13f6c6086e8a045149a1c47b4c16b11d4b55010a",
+    "sha256": "be4490b9846959ac7e68669bebcb43390b51d6ac81c3456591979bd4fdafd72c"
+  },
+  "source_digest": "be4490b9846959ac7e68669bebcb43390b51d6ac81c3456591979bd4fdafd72c",
+  "sources": {
+    "README.md": {
+      "sha256": "be4490b9846959ac7e68669bebcb43390b51d6ac81c3456591979bd4fdafd72c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Choose.Vandermonde\n\nopen Finset Finset.Nat\n\n/-- The shifted binomial basis function, evaluated at a natural argument. -/\ndef ThanatipanondaShiftedBinomial.B (d j n : ℕ) : ℤ := (n + d * j).choose j\n\n/-- Kronecker delta at power one, followed by the fixed integer recursion. -/\ndef ThanatipanondaShiftedBinomial.a (k : ℕ) (T : ℕ → ℕ → ℤ) : ℕ → ℕ → ℤ\n  | 0 => fun _ => 0\n  | 1 => fun j => if j = k then 1 else 0\n  | r + 2 => fun j =>\n      ∑ i ∈ range ((r + 1) * k + 1), T j i * ThanatipanondaShiftedBinomial.a k T (r + 1) i\n\n/-- Thanatipanonda's Conjecture 4.1, with finite-support bounds for both sums. -/\ndef wishpool_target_prop : Prop := ∀ d k : ℕ, ∃ T : ℕ → ℕ → ℤ,\n  (∀ i j, i + k < j → T j i = 0) ∧\n  let c : ℕ → ℕ → ℤ := ThanatipanondaShiftedBinomial.a k T\n  ∀ r, 1 ≤ r → (∀ j, r * k < j → c r j = 0) ∧\n    ∀ n, ThanatipanondaShiftedBinomial.B d k n ^ r =\n      ∑ j ∈ range (r * k + 1), c r j * ThanatipanondaShiftedBinomial.B d j n\n",
+    "state": "preparing",
+    "target_digest": "e4227a4b85e00e944f7e9e7b8f949dfd4804b6813f23588b1a217ddd79f26e3c"
+  },
+  "target_id": "proposition"
+}

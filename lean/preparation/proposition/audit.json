@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j = 0 the binomial value is one. At d = 0 it is the ordinary binomial coefficient and has value zero when n is less than j.",
+      "clause": "shifted-binomial-and-domains",
+      "conclusion": "Instantiating the basis at j = k gives the source base of the power. The same basis at each summation index j gives the right-hand-side terms.",
+      "definitions": "The expression (n + d * j).choose j has the top argument n + dj and the lower argument j. Its natural value is coerced to the integer codomain of B.",
+      "dependencies": "Nat.choose and its integer coercion provide the basis values. Both the paper’s expansion and its product notation use this same shifted family.",
+      "hypotheses": "The index domains include zero and match the source evaluation domain n = 0, 1, 2, and so on. Integer coefficients have no sign restriction.",
+      "nonvacuity": "The natural binomial is defined even when the lower index exceeds its top argument. In particular the allowed values d = j = n = 0 give one.",
+      "quantifiers": "The basis is defined for every natural d, j and n. The proposition quantifies over natural k and the function T has natural input indices j and i.",
+      "scope_and_credit": "The basis is the single shifted family in Thanatipanonda’s section 4, Conjecture 4.1, with the special shifts displayed in Results 2.2 and 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness is also required for d = 0 and k = 0. The power-one row is set by the delta independently of T and the recursion starts from that row.",
+      "clause": "one-integer-recursion",
+      "conclusion": "The same T determines all positive-power coefficient rows through a k T and supports the power identity at each natural n.",
+      "definitions": "After d and k are fixed, the two remaining inputs of S_d(k,j,i) appear as T j i. The first input is the output index j and the second is the previous coefficient index i.",
+      "dependencies": "The witness is shared by the coefficient recursion, the bound on structure constants and the power identity. The source’s formula displays S as a function of d, k, j and i.",
+      "hypotheses": "Conjecture 4.1 requires integer recursion constants independent of the positive power r. In Lean the integer codomain and placement of T enforce these two conditions.",
+      "nonvacuity": "For each pair d and k the witness has inputs in a nonempty domain. It must satisfy the conditions at r = 1 and at every subsequent power.",
+      "quantifiers": "The existential quantifier over T follows the universal d and k and precedes the universal r and n. One witness serves every positive power and evaluation argument for that pair.",
+      "scope_and_credit": "The independence of r is stated in the final clause of Thanatipanonda’s Conjecture 4.1. The fixed TrureTuring result supplies the uniform witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the nonzero coefficient occurs at index zero. The initial sum at r = 1 includes index k since its upper endpoint is k.",
+      "clause": "initial-row",
+      "conclusion": "The coefficient at index k equals one while each coefficient at a different index equals zero, giving the initial row used by the recursion.",
+      "definitions": "The two branches of the conditional implement the Kronecker delta at k. They return the integers one and zero in the same coefficient family.",
+      "dependencies": "The definition at exponent one supplies the initial row for the recursive definition and for the base case of the power expansion.",
+      "hypotheses": "The initial exponent is one and the only branch condition is equality of the natural indices j and k. The delta is uniform in d and T.",
+      "nonvacuity": "The index j = k always exists, so the initial row has an actual nonzero entry on the entire parameter domain.",
+      "quantifiers": "The case at exponent one defines a coefficient for each natural j, for every k and every chosen integer function T.",
+      "scope_and_credit": "The initial row restates the two equalities introduced by “Moreover” in Conjecture 4.1 on page 6 of the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first step the current exponent is one and the input range reaches k. At k = 0 the recursion still has the term at index zero.",
+      "clause": "recurrence",
+      "conclusion": "The next coefficient is the sum of T j i times the previous coefficient at i, in the forward direction stated in the paper and with the whole finite input range.",
+      "definitions": "Writing the current positive exponent as r + 1 in the Lean pattern, the output exponent is r + 2 and the input summation runs through (r + 1) * k.",
+      "dependencies": "The previous row comes from the same recursive definition and the delta initial row. The power-support condition justifies writing the source sum with its explicit upper endpoint.",
+      "hypotheses": "The current exponent is positive and all recurrence terms are integers. The previous-row support is a conclusion of the target that explains the finite input range.",
+      "nonvacuity": "For every allowed power and k the finite range has length at least one. Its recurrence summands are definite integer products at each output index.",
+      "quantifiers": "The recursive case applies at all exponents above one and for every natural output index j. The same witness T appears at every step.",
+      "scope_and_credit": "This is the recursion in the second sentence of Conjecture 4.1. The zero-exponent branch makes the Lean definition total and the source claims concern positive exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 1 the initial delta selects index k. At k = 0 the sum retains index zero, and evaluation at n = 0 is one of the required cases.",
+      "clause": "power-expansion",
+      "conclusion": "The rth power of the basis value at index k equals its linear combination of basis values at j. The equality has the same terms and direction as the source display.",
+      "definitions": "The power is taken in ℤ and c is a k T. The range of size r * k + 1 gives exactly the output indices from zero through r * k.",
+      "dependencies": "The right-hand side uses the same basis B of the left-hand side, and the coefficient c comes from the delta and fixed integer recursion.",
+      "hypotheses": "The only power hypothesis is 1 ≤ r. All natural n are admitted, and each equation uses the integer-valued basis and the recursively produced integer coefficients.",
+      "nonvacuity": "Taking r = 1 and n = 0 always falls within the quantifiers. The result also asks for the equation at all higher powers with the chosen T.",
+      "quantifiers": "For each d and k the identity holds for every positive natural r and every natural n, using the coefficients determined by the preceding existential witness.",
+      "scope_and_credit": "The first displayed equality of Thanatipanonda’s Conjecture 4.1 is the original power identity. The upper endpoint is spelled out in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vanishing condition starts at j = i + k + 1 and leaves the endpoint j = i + k available. The condition applies when i or k is zero.",
+      "clause": "structure-constant-support",
+      "conclusion": "Each column of T has zero coefficients above i + k. The degree of the product is i + k and the basis functions have degree equal to their index.",
+      "definitions": "Writing T j i as S_d(k,j,i), the Lean inequality i + k < j is the manuscript inequality j > i+k.",
+      "dependencies": "Section 2, equation (4), supplies the product interpretation for these structure constants. The fixed upstream claim includes this same support conjunct.",
+      "hypotheses": "The strict bound on j triggers vanishing. Section 2, equation (4), interprets a column as the coefficients of the product of the basis functions at i and k.",
+      "nonvacuity": "There are indices above i + k for every pair i and k. This gives actual vanishing obligations, for example at j = i + k + 1.",
+      "quantifiers": "For every pair d and k and its selected T, the bound is asserted for every natural input index i and every natural output index j.",
+      "scope_and_credit": "The frozen manuscript explicitly records the column bound as a finite-support refinement. The numbered conjecture writes both sums without explicit endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At power one the delta is supported at k. When k is zero the only index allowed to carry a nonzero coefficient is j = 0.",
+      "clause": "power-coefficient-support",
+      "conclusion": "The coefficient row vanishes above r * k so its finite sum includes every potentially nonzero entry. The degree of the power is r * k.",
+      "definitions": "The notation c r j denotes the coefficient a^{(r)}_{d,k,j}. The equivalent inequality r * k < j is written in the manuscript as j > rk.",
+      "dependencies": "The support of T is consistent with propagation of the power bound because each of the input terms has i ≤ r * k and hence i + k ≤ (r + 1) * k.",
+      "hypotheses": "The bound applies at positive powers, and the coefficients are those generated by the initial delta and the same fixed recursion at all powers.",
+      "nonvacuity": "For every positive r the index j = r * k + 1 exists and must have coefficient zero. The expansion range still contains j = 0.",
+      "quantifiers": "The coefficient bound holds for every d and k with its selected T, every positive natural exponent r, and every natural coefficient index j.",
+      "scope_and_credit": "This clause is the finite-support bound stated explicitly in the frozen manuscript for the power expansion of Thanatipanonda’s Conjecture 4.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f4ded07380c874295b587e0db4b41b6874264df74b56da150028f6f4e4781bc4",
+  "repository": "lean4human/L4H-20261209-162629-5861-ThanatipanondaConjecture41ShiftedBinomialPowerLinearization",
+  "reviewer_operation": "site-review-Tca8XORu7M3GAGvLgO2zElufltRQt-5OGlt9wKTK4gw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement includes the shifted binomial and its argument domains, the uniform integer recursion witness, both delta values, the forward recurrence and the complete expansion for every positive power and natural evaluation argument. Conjecture 4.1 writes indexed sums and the target explicitly gives finite support for the power coefficients and for the structure constants of the product in section 2, equation (4). These ranges include the endpoints and preserve all zero cases admitted by the source. Conjecture 4.2 is a separate inquiry about the structure constants.",
+  "source_digest": "be4490b9846959ac7e68669bebcb43390b51d6ac81c3456591979bd4fdafd72c",
+  "target_id": "proposition"
+}
